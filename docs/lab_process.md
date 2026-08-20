@@ -9,6 +9,4 @@ Work is recorded in this order:
 
 The public queue is GitHub Issues. The bound on that queue is `ROADMAP.md`.
 
-**Problem → formalization → assumptions → computation → validation → interpretation → limitations.**
-
 Do not treat a green badge as a correction. A correction is a change in splitter, preprocessor, metric, or interpretation, locked by a test or by an explicit limitation statement.

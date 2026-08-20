@@ -8,11 +8,11 @@ This repository is a laboratory, not a model zoo. I fit small, justified subsets
 
 Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
 
-**Problem → formalization → assumptions → computation → validation → interpretation → limitations.**
+The laboratory keeps an invalid workflow's number next to the matching validation design. A high score is not evidence that the estimand was the intended one.
 
-## Recruiter 90-Second Audit
+## What quantity is being estimated
 
-Inspect, in this order:
+Read in this order:
 
 1. [`CASE_STUDY_MODEL_SELECTION_FAILURE.md`](CASE_STUDY_MODEL_SELECTION_FAILURE.md) — three error locations (preprocessor, splitter, inner `best_score_`) that manufacture a headline.
 2. [`docs/failures_and_corrections.md`](docs/failures_and_corrections.md) — the ten designed failures and the tests that keep them visible.
@@ -31,7 +31,7 @@ python scripts/run_all.py
 
 Python 3.11 or newer. Printed numbers come from that script. They are not hard-coded in this README.
 
-## Technical Decisions I Can Defend
+## Estimands and designs
 
 - **Estimand first.** Every splitter docstring in `validation/designs.py` names the risk it estimates. GroupKFold is not “more rigorous KFold”; it is a different sampling unit.
 - **Leakage is a line of code.** The invalid preprocessor is `fit_preprocessor_on_full_frame`. The valid one is `fit_preprocessor_on_train`. Tests compare scaler means.
@@ -41,7 +41,7 @@ Python 3.11 or newer. Printed numbers come from that script. They are not hard-c
 - **Justified subsets.** Logistic for leakage and snooping; a tree grid for search optimism; a shallow tree for covariate shift (local leaves, source support); a forest for impurity ranks and overconfident probabilities; a dummy next to a forest when there is no signal.
 - **Synthetic DGPs with ground truth.** Informative vs noise, correlated proxy, grouped intercepts, rare events, time plus a future sentinel, covariate shift. No observational extract.
 
-## Deliberate Failure Cases
+## Designed counterexamples
 
 These are the design, not accidents:
 
@@ -58,7 +58,7 @@ These are the design, not accidents:
 
 Locked by `docs/failures_and_corrections.md` and the tests cited there.
 
-## Independent Validation
+## Property checks
 
 Tests check properties, not merely that a function returns an object:
 
@@ -72,7 +72,7 @@ Tests check properties, not merely that a function returns an object:
 - Seed 2026 reproduces experiment scores.
 - Majority classifier: accuracy ≥ 0.90, recall = 0 on the 5% DGP.
 
-## Reproduce Everything
+## Reproducibility
 
 ```bash
 python -m pip install -e .
@@ -86,7 +86,7 @@ CI installs the package, runs `pytest`, and runs `scripts/run_all.py` with `MPLB
 
 Closed-form identity that does not depend on a lucky draw: a majority classifier on prevalence 5% has expected accuracy 0.95 and recall 0. Simulation quantities are printed by the script.
 
-## Limitations and Non-Claims
+## Known limitations
 
 - The DGPs are stylised. They are tools for checking procedures, not models of a clinic, a credit book, or a platform.
 - A score gap on a designed DGP is not a meta-analysis of published papers.
@@ -95,20 +95,12 @@ Closed-form identity that does not depend on a lucky draw: a majority classifier
 - No result in this repository is a claim about a deployed system, a client, or a production latency.
 - Related causal identification work lives in a separate laboratory.
 
-## Interview Questions This Repository Naturally Raises
+## Open questions
 
-No answers are provided.
-
-1. Write the estimand of shuffled KFold and of GroupKFold on a repeated-measures DGP. Under what deployment rule do they coincide?
-2. Why is `SelectKBest.fit` on the full labelled frame a different (and usually larger) leak than `StandardScaler.fit` on the full feature frame?
-3. Give a finite-sample reason that the inner `best_score_` of a grid search is optimistic for the risk of the search procedure. What object does nested CV estimate instead?
-4. A classifier has ROC-AUC 0.91 and ECE 0.18. Which claim about predicted probabilities is licensed, and which is not?
-5. On a 5% prevalence task, accuracy is 0.95. What is the recall of the majority classifier, and which additional numbers would you demand before discussing “performance”?
-6. x2 is a noisy copy of structural x1. A forest assigns x2 the largest impurity decrease. Which causal sentence is forbidden, and what diagnostic would you run next?
-7. You are given a date column and a feature that is a noisy copy of the label, documented as available the next day. Specify the feature set and the splitter for a one-step-ahead estimand.
-8. Under covariate shift with shared P(y|x), why is an iid source holdout not a test of target risk? What would have to be assumed for importance weighting to recover that risk?
-9. A deep forest's training accuracy on noise is 1.0. What comparison is the minimum scientifically acceptable report, and why is “the model is powerful” not a conclusion?
-10. Nested CV outer folds select different tree depths. What, exactly, is unstable, and why is quoting a single depth from the full-sample search not a solution?
+Purged/embargoed splits beyond `TimeSeriesSplit(gap=...)` are not implemented.
+Importance-weighted target-risk estimation under covariate shift is not
+implemented. Nested CV estimates the risk of a selection procedure under the
+splitter's sampling model; it is not proved unbiased here. See `ROADMAP.md`.
 
 ## Repository structure
 
