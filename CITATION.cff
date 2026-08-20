@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+title: machine-learning-model-selection-lab
+authors:
+  - family-names: Thomas
+    given-names: Pavanam
+    email: thomaspavanam@gmail.com
+license: MIT
+repository-code: https://github.com/pavanamthomas/machine-learning-model-selection-lab
+url: https://github.com/pavanamthomas/machine-learning-model-selection-lab
+abstract: >
+  A model-selection and validation laboratory. Invalid workflows
+  (leakage, inner-loop search scores, iid splits of grouped or temporal
+  data, accuracy on rare events, in-sample complexity) are compared with
+  the matching estimand under documented synthetic DGPs.
+keywords:
+  - model selection
+  - cross-validation
+  - leakage
+  - calibration
+  - nested CV
+  - permutation importance
+version: 0.1.0
+date-released: "2026-08-20"
