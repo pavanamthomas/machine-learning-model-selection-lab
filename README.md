@@ -95,7 +95,7 @@ Closed-form identity that does not depend on a lucky draw: a majority classifier
 - No result in this repository is a claim about a deployed system, a client, or a production latency.
 - Related causal identification work lives in a separate laboratory.
 
-## Open questions
+## Remaining selection-procedure bounds
 
 Purged/embargoed splits beyond `TimeSeriesSplit(gap=...)` are not implemented.
 Importance-weighted target-risk estimation under covariate shift is not
