@@ -4,11 +4,11 @@
 
 How model-selection and validation choices create apparently excellent ML performance that disappears under the matching evaluation design.
 
-This repository is a laboratory, not a model zoo. I fit small, justified subsets of learners on **documented synthetic DGPs**, then keep the invalid workflow's number next to the scientifically matched number. I do not treat those draws as empirical findings.
+Small, justified subsets of learners are fit on documented synthetic DGPs. The invalid workflow's number is kept next to the scientifically matched number. Those draws are method checks, not empirical findings.
 
-Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
+Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
 
-The laboratory keeps an invalid workflow's number next to the matching validation design. A high score is not evidence that the estimand was the intended one.
+A high score is not evidence that the estimand was the intended one. Perfect ROC-AUC can coexist with worse Brier score and log loss.
 
 ## What quantity is being estimated
 

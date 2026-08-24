@@ -31,7 +31,7 @@ jobs:
       - name: Run tests
         run: python -m pytest
 
-      - name: Reproduce laboratory scripts
+      - name: Run the model-selection experiments
         env:
           MPLBACKEND: Agg
         run: python scripts/run_all.py

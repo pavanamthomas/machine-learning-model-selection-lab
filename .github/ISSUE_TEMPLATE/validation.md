@@ -1,12 +1,12 @@
 ---
-name: Validation gap
-about: A property that should be checked, or a check that is too weak
-title: "[validation] "
+name: Leakage gap
+about: A splitter or metric that still lets an invalid workflow look good
+title: "[check] "
 labels: ["validation"]
 ---
 
 ## Claim that is insufficiently checked
 
-## DGP or identity that would expose the gap
+## DGP / leak that would expose the gap
 
-## Proposed check
+## Proposed test (indices, sentinel, Brier vs ROC)

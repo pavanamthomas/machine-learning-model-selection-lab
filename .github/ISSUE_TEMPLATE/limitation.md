@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: Validation bound
+about: A generalisation claim this DGP and splitter do not support
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Score that is not the intended estimand
 
-## Why this is a bound rather than a bug
+## Leak location (preprocessor, group, time, inner `best_score_`)
 
-## What would be required to go further
+## Experiment that already keeps the invalid number visible
 
-## Related tests or notes
+## What a high AUC does not license

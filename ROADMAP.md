@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Validation-design limits that remain after the ranking-versus-probability and post-outcome tests (August 2026).
 
 ## In scope now
 

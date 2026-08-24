@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Selection correction
+about: An invalid workflow's headline and the matching design that replaces it
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## Invalid number and where it was manufactured
 
-## Diagnostic or counterexample
+## Matching validation design
 
-## Correction (estimator, specification, or interpretation)
+## Correction of splitter, preprocessor, or metric
 
-## What remains unknown
+## What remains unknown on observational data
