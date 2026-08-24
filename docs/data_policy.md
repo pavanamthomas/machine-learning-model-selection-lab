@@ -1,7 +1,6 @@
 # Data policy
 
-This repository is a model-selection laboratory. It does not ship observational
-microdata, survey extracts, or proprietary files.
+No observational microdata. Learners are fit on DGPs in `src/mslab/dgp/` so an invalid workflow's number can sit next to the matching design.
 
 ## What is used
 
@@ -22,9 +21,7 @@ or hiring outcomes.
 
 ## Regeneration
 
-Figures and tables under `outputs/` are disposable. They are written by
-`python scripts/run_all.py` and are ignored by git except for `.gitkeep`
-placeholders. A clean clone plus the commands in the README regenerates them.
+AUC tables under `outputs/` are DGP artifacts from `scripts/run_all.py`. They are not population estimates.
 
 ## Third-party code
 
