@@ -1,37 +1,10 @@
 """sklearn pipelines that scale, impute, and encode — and the leaky alternative.
 
-Problem
-    Transformers that see the test rows (or the test labels) move information
-    across the train/test cut. The resulting score is not an estimate of
-    risk on unseen rows.
-Assumptions
-    The legitimate estimand is risk after fitting the *entire* preprocessing
-    chain on training rows only. Numeric columns are scaled; categoricals
-    are one-hot encoded with unknown levels ignored; missing values are
-    imputed with training statistics.
-Why this method
-    ``Pipeline`` + ``ColumnTransformer`` is the composition that sklearn
-    cross-validation actually fits per fold. Writing the leaky path as an
-    explicit ``fit`` on the full frame makes the error location a line of
-    code rather than a story.
-Alternative
-    Manual split-then-transform without a Pipeline, or a recipe library.
-    Those can be correct; they are also easier to get wrong.
-What can go wrong
-    Fitting the scaler on all rows is a mild leak by itself. Fitting
-    ``SelectKBest`` (or any supervised selector) on all rows is a severe
-    leak because test labels enter the selected column set.
-Independent check
-    ``tests/test_preprocessing.py`` compares scaler means: the leaky scaler
-    matches the full-sample mean; the pipeline scaler matches the training
-    mean.
-Can conclude
-    Under the laboratory DGP, a preprocessor fitted on all rows is not the
-    same object as a preprocessor fitted on the training fold.
-Cannot conclude
-    The numerical size of leakage in an observational pipeline. That depends
-    on the selector, p/n, and the metric.
-"""
+Transformers that see the test rows (or the test labels) move information across the
+train/test cut. The resulting score is not an estimate of risk on unseen rows.
+
+``tests/test_preprocessing.py`` compares scaler means: the leaky scaler matches the
+full-sample mean; the pipeline scaler matches the training mean."""
 
 from __future__ import annotations
 

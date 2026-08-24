@@ -1,32 +1,7 @@
 """Covariate shift: training and deployment distributions of X differ.
 
-Problem
-    An iid holdout from the source estimates source-distribution risk.
-    That number is not the risk under a shifted input distribution, even
-    when ``P(y|x)`` is unchanged.
-Assumptions
-    Source and target share the same logistic index. Only the marginal
-    of x changes (a location shift). Rows are iid within each world.
-Why this method
-    A mean shift of a Gaussian covariate is a textbook covariate-shift
-    DGP: the Bayes rule is the same function, but a source-trained model
-    is queried in a region it barely saw.
-Alternative
-    Label shift (prevalence change), or a change in ``P(y|x)`` itself
-    (concept drift). Those are different objects and are not this DGP.
-What can go wrong
-    If the shift is tiny, source and target scores agree. If the model
-    is an intercept-only classifier, the shift in x is irrelevant.
-Independent check
-    The distribution-shift experiment trains on source and reports both
-    source holdout and target scores.
-Can conclude
-    Under this DGP, iid source holdout is the wrong estimand for target
-    risk.
-Cannot conclude
-    A general domain-adaptation theorem, or that importance weighting
-    would recover target risk here (it is not implemented).
-"""
+An iid holdout from the source estimates source-distribution risk. That number is not
+the risk under a shifted input distribution, even when ``P(y|x)`` is unchanged."""
 
 from __future__ import annotations
 

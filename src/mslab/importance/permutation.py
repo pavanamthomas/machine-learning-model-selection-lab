@@ -1,40 +1,8 @@
 """Coefficient / impurity ranks versus permutation importance.
 
-Problem
-    Model-internal ranks (absolute coefficients, mean impurity decrease)
-    are often read as “which variables matter”. Under correlation those
-    ranks are unstable, and neither they nor permutation importance are
-    causal effects.
-Assumptions
-    The fitted estimator has either ``coef_``, ``feature_importances_``,
-    or both. Permutation shuffles one column at a time on a held-out
-    array and measures the drop in a scoring function.
-Why this method
-    Permutation importance is model-agnostic and uses a named metric.
-    It is enough to show that internal ranks and permutation ranks
-    disagree, and that both move when a correlated proxy is present.
-    SHAP is not used: it would add a stack without repairing the
-    identification problem.
-Alternative
-    Conditional permutation, leave-one-covariate-out refits, or a
-    structural probe on a DGP where the coefficient is known.
-What can go wrong
-    Unconditional permutation attributes shared signal to whichever
-    correlated column is shuffled first. Impurity importance prefers
-    high-cardinality numeric splits. Coefficient signs flip under
-    collinearity.
-Independent check
-    On the noise-features DGP, mean permutation importance of informative
-    columns exceeds that of noise columns. On the correlated DGP, ranks
-    of the proxy pair are unstable across resamples.
-Can conclude
-    A large permutation drop means the *fitted predictor* uses that
-    column, on the chosen metric and sample. That is not a causal
-    effect of intervening on the column.
-Cannot conclude
-    Causal importance, unique attribution under correlation, or that a
-    low-importance column is irrelevant in the DGP.
-"""
+Model-internal ranks (absolute coefficients, mean impurity decrease) are often read as
+“which variables matter”. Under correlation those ranks are unstable, and neither they
+nor permutation importance are causal effects."""
 
 from __future__ import annotations
 

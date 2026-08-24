@@ -1,34 +1,9 @@
 """A small catalogue of estimators. Not every model is run on every DGP.
 
-Problem
-    Dumping twenty learners on one table hides the design. Each experiment
-    names a subset that is justified by the question being asked.
-Assumptions
-    Defaults are sklearn's, with ``max_iter`` and ``random_state`` set so
-    runs finish and are seedable. Linear models are correctly specified
-    only when the DGP says so.
-Why this method
-    Linear / penalised linear models, logistic, trees, forests, histogram
-    boosting, SVM, KNN, optional Naive Bayes, plus PCA and KMeans as
-    unsupervised tools. That is enough to exhibit leakage, search
-    optimism, calibration gaps, and complexity-without-signal.
-Alternative
-    Gradient-boosted libraries, neural nets, AutoML. They would add
-    knobs without changing the validation mistakes this laboratory is
-    built to show, so they are omitted.
-What can go wrong
-    Calling the full catalogue on a tiny DGP produces a leaderboard that
-    looks like research. ``estimators_for`` refuses unknown experiment
-    names rather than defaulting to “all”.
-Independent check
-    Each experiment module calls ``estimators_for`` and fits only that
-    subset. Tests import those names.
-Can conclude
-    The listed subset is the laboratory's justified choice for that
-    experiment, not a claim that those models are universally best.
-Cannot conclude
-    Algorithmic superiority on observational tasks.
-"""
+Dumping twenty learners on one table hides the design. Each experiment names a subset
+that is justified by the question being asked.
+
+Each experiment module calls ``estimators_for`` and fits only that subset."""
 
 from __future__ import annotations
 

@@ -1,30 +1,11 @@
 """Correlated predictors, including a proxy that is not in the structural equation.
 
-Problem
-    Impurity and coefficient ranks treat correlated columns as if they were
-    separately identified. A DGP with a known structural feature and a
-    highly correlated proxy makes that confusion visible.
-Assumptions
-    Rows are iid. ``x2`` is a noisy copy of ``x1``. The label depends on
-    ``x1`` and an independent ``x3``, not on ``x2``.
-Why this method
-    Correlation near 0.95 is strong enough that tree splits and L2
-    coefficients become unstable, while remaining numerically invertible.
-Alternative
-    A factor model with several proxies, or an exact duplicate column.
-What can go wrong
-    If correlation is 1.0, some solvers fail. If it is weak, ranks look
-    stable and the demonstration does not bite.
-Independent check
-    ``experiments/unstable_importance.py`` and the corresponding tests:
-    importance ranks of the correlated pair flip across resamples.
-Can conclude
-    ``x2`` is not in the structural index. High importance for ``x2`` is
-    not a causal finding.
-Cannot conclude
-    Which of two correlated observational variables is “the” predictor
-    in a real dataset. Permutation importance does not identify causes.
-"""
+Impurity and coefficient ranks treat correlated columns as if they were separately
+identified. A DGP with a known structural feature and a highly correlated proxy makes
+that confusion visible.
+
+``experiments/unstable_importance.py`` and the corresponding tests: importance ranks of
+the correlated pair flip across resamples."""
 
 from __future__ import annotations
 

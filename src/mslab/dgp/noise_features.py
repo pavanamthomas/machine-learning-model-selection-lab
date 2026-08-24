@@ -1,32 +1,11 @@
 """Informative features mixed with irrelevant noise.
 
-Problem
-    A selector or model can look skilful by fitting chance correlations in
-    noise columns. A controlled DGP with known signal columns is required
-    before importance or selection claims are checked.
-Assumptions
-    Rows are iid. Labels are Bernoulli given a linear predictor on the
-    informative block only. Noise columns are independent of y.
-Why this method
-    A logistic-index DGP makes the Bayes-optimal rule a logistic of the
-    informative coordinates, so linear models are correctly specified for
-    the signal block.
-Alternative
-    A sparse tree DGP, or a Gaussian-mixture class-conditional model.
-What can go wrong
-    If n is tiny and p is huge, even the informative coefficients are
-    poorly estimated. If noise columns are accidentally correlated with
-    the informative block, they are no longer irrelevant.
-Independent check
-    ``tests/test_informative_vs_noise.py``: permutation importance of the
-    informative block exceeds that of the noise block.
-Can conclude
-    Under this DGP, columns labelled ``noise`` are independent of y given
-    the informative block (they are generated independently).
-Cannot conclude
-    Real covariates labelled “noise” by a procedure are not thereby
-    causally irrelevant.
-"""
+A selector or model can look skilful by fitting chance correlations in noise columns. A
+controlled DGP with known signal columns is required before importance or selection
+claims are checked.
+
+``tests/test_informative_vs_noise.py``: permutation importance of the informative block
+exceeds that of the noise block."""
 
 from __future__ import annotations
 

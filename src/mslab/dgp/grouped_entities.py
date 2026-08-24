@@ -1,33 +1,10 @@
 """Repeated measures: rows share an entity, so iid KFold is the wrong estimand.
 
-Problem
-    When several rows belong to the same entity, a random split places that
-    entity on both sides of the cut. A model that has seen the entity can
-    look as if it generalises to new entities.
-Assumptions
-    Groups are exchangeable. Within a group, rows share a random intercept.
-    The scientific target is prediction for an unseen entity.
-Why this method
-    A Gaussian random intercept plus a weak individual-level feature is
-    enough for one-hot entity codes (or flexible models) to memorise groups.
-Alternative
-    A hierarchical GLM draw, or a spatial cluster DGP.
-What can go wrong
-    If the random intercept is weak, random KFold and GroupKFold scores
-    nearly agree and the demonstration does not bite. If group is omitted
-    from the feature set and the model is linear in x only, leakage is
-    smaller.
-Independent check
-    ``tests/test_splits.py``: GroupKFold never shares a group across the
-    cut. The entity-leakage experiment reports a score gap.
-Can conclude
-    Under this DGP, iid KFold estimates a different estimand (risk for a
-    new row from a possibly seen entity) than GroupKFold (risk for a new
-    entity).
-Cannot conclude
-    That GroupKFold is the right split for every clustered dataset. The
-    estimand has to be named first.
-"""
+When several rows belong to the same entity, a random split places that entity on both
+sides of the cut. A model that has seen the entity can look as if it generalises to new
+entities.
+
+``tests/test_splits.py``: GroupKFold never shares a group across the cut."""
 
 from __future__ import annotations
 

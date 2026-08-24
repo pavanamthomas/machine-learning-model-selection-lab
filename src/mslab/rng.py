@@ -1,25 +1,9 @@
 """Shared random-number construction.
 
-Problem
-    Monte Carlo experiments need a single, inspectable source of randomness.
-Assumptions
-    Callers either pass an integer seed, an existing Generator, or None.
-Why this method
-    ``numpy.random.Generator`` is the current NumPy bit-generator API and
-    avoids hidden global state from ``np.random.seed``.
-Alternative
-    A global RandomState, or passing seeds into every leaf function.
-What can go wrong
-    Re-using one Generator across two arms that were meant to be independent
-    couples their draws. Using ``None`` in a test makes the test non-deterministic.
-Independent check
-    ``tests/test_reproducibility.py``: the same integer seed yields identical
-    experiment scores.
-Can conclude
-    A seed uniquely determines the draw sequence of a freshly built Generator.
-Cannot conclude
-    Bit-for-bit identity across NumPy versions is not guaranteed by this helper.
-"""
+Monte Carlo experiments need a single, inspectable source of randomness.
+
+``tests/test_reproducibility.py``: the same integer seed yields identical experiment
+scores."""
 
 from __future__ import annotations
 

@@ -1,34 +1,7 @@
 """Binary classification metrics, including calibration.
 
-Problem
-    Accuracy, ranking metrics, and probability metrics answer different
-    questions. Quoting one as if it were the others is a common source of
-    apparently excellent performance.
-Assumptions
-    Labels are in {0, 1}. Scores are in [0, 1] when a probability metric
-    is requested. Undefined ratios (zero denominator) return NaN.
-Why this method
-    Confusion-matrix denominators are written out so recall is not confused
-    with accuracy. ECE is the weighted absolute gap between bin confidence
-    and bin accuracy. Statsmodels supplies a logistic calibration slope
-    (Cox recalibration) as a second check.
-Alternative
-    Proper scoring rules beyond Brier and log loss; kernel calibration
-    estimators; decision-theoretic costs.
-What can go wrong
-    ROC-AUC can be high while probabilities are unusable. PR-AUC is
-    prevalence-dependent. ECE depends on the binning.
-Independent check
-    Known confusion tables; majority classifier on the imbalanced DGP;
-    ECE near 0 for true Bernoulli probabilities and larger for an
-    overconfident map of those probabilities.
-Can conclude
-    The numbers are the named functionals of (y, scores) on the supplied
-    arrays.
-Cannot conclude
-    Causal effect, operational value, or that a calibrated model is
-    correctly specified.
-"""
+Accuracy, ranking metrics, and probability metrics answer different questions. Quoting
+one as if it were the others is a common source of apparently excellent performance."""
 
 from __future__ import annotations
 

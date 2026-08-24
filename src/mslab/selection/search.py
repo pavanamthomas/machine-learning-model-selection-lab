@@ -1,35 +1,11 @@
 """Hyperparameter search that does not report the inner score as generalisation.
 
-Problem
-    ``GridSearchCV.best_score_`` is a *selected* inner-loop estimate. Using
-    it as the reported performance of the winning configuration is
-    optimistic for the selection procedure.
-Assumptions
-    Inner folds estimate the risk of a *fixed* configuration. Outer folds
-    estimate the risk of the procedure that includes the search. Rows are
-    iid unless the caller passes a grouped/time splitter.
-Why this method
-    sklearn's ``GridSearchCV`` / ``RandomizedSearchCV`` are the objects
-    people actually call. Wrapping them in an outer loop keeps the inner
-    number visible as a diagnostic without returning it as the answer.
-Alternative
-    Hold out a final test set after a single inner search. That estimates
-    the selected model's risk, not the procedure's risk; it is valid if
-    the test set is untouched.
-What can go wrong
-    Nested CV is expensive, so people skip the outer loop. A small inner
-    grid reduces the optimism; a large grid on a small n increases it.
-Independent check
-    ``tests/test_nested_cv.py``: outer test indices never appear in the
-    inner training set of the same outer fold. The hyperparameter
-    experiment compares inner ``best_score_`` with the outer mean.
-Can conclude
-    The outer mean is the laboratory's estimate of the selection
-    procedure's risk under the splitter's sampling model.
-Cannot conclude
-    That the selected hyperparameters are optimal, unique, or stable, or
-    that the outer mean has a causal reading.
-"""
+``GridSearchCV.best_score_`` is a *selected* inner-loop estimate. Using it as the
+reported performance of the winning configuration is optimistic for the selection
+procedure.
+
+``tests/test_nested_cv.py``: outer test indices never appear in the inner training set
+of the same outer fold."""
 
 from __future__ import annotations
 

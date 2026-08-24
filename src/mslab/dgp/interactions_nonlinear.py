@@ -1,30 +1,10 @@
 """Interaction and quadratic terms in the index.
 
-Problem
-    A main-effects linear model is misspecified when the DGP is an
-    interaction. The generator exists so a later check can name that
-    misspecification rather than calling a linear fit “the model”.
-Assumptions
-    Rows are iid. The index is ``x1*x2 + 0.8*x3^2``. Remaining columns
-    are independent noise.
-Why this method
-    A known polynomial keeps the Bayes rule simple without requiring a
-    large simulation to describe the regression function.
-Alternative
-    A XOR-like two-cluster DGP, or a Gaussian process draw.
-What can go wrong
-    Linear models can still predict better than chance if marginals of
-    ``x3^2`` correlate with y. That is approximation, not recovery of
-    the interaction.
-Independent check
-    The ``truth`` field records the structural terms. Tests that need a
-    nonlinear DGP should read those terms rather than inferring them.
-Can conclude
-    Under this DGP, the interaction ``x1*x2`` is in the index.
-Cannot conclude
-    That a tree that predicts well has recovered that interaction as a
-    scientific object.
-"""
+A main-effects linear model is misspecified when the DGP is an interaction. The
+generator exists so a later check can name that misspecification rather than calling a
+linear fit “the model”.
+
+The ``truth`` field records the structural terms."""
 
 from __future__ import annotations
 

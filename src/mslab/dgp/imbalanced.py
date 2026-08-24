@@ -1,28 +1,9 @@
 """Low-prevalence binary labels.
 
-Problem
-    Accuracy equals 1 minus prevalence for a majority classifier. On a rare
-    class that number looks excellent while recall is identically zero.
-Assumptions
-    Rows are iid. Labels are Bernoulli(prevalence). A weak one-dimensional
-    mean shift distinguishes the rare class.
-Why this method
-    Prevalence is a known scalar, so majority accuracy has a closed form
-    in expectation: ``1 - prevalence``.
-Alternative
-    A cost-sensitive DGP with an explicit loss, or a ranking DGP.
-What can go wrong
-    If prevalence is not small, accuracy is no longer a trap. If the
-    mean shift is huge, even a default 0.5 logistic recovers recall.
-Independent check
-    ``tests/test_imbalance.py``: majority accuracy is high and recall is 0.
-Can conclude
-    Under this DGP, quoting accuracy without recall (or PR-AUC) conceals
-    a classifier that never predicts the rare class.
-Cannot conclude
-    A medically or operationally correct threshold. That requires costs
-    this laboratory does not supply.
-"""
+Accuracy equals 1 minus prevalence for a majority classifier. On a rare class that
+number looks excellent while recall is identically zero.
+
+``tests/test_imbalance.py``: majority accuracy is high and recall is 0."""
 
 from __future__ import annotations
 

@@ -1,31 +1,9 @@
 """Time-indexed series with a trend, serial dependence, and a future sentinel.
 
-Problem
-    A shuffled split estimates interpolation risk, not forward risk. A
-    column that is only known after the outcome is realised is not a
-    legitimate feature at prediction time.
-Assumptions
-    Rows are ordered by ``t``. The sentinel ``post_outcome_score`` is a
-    noisy copy of ``y`` and is labelled ``future_sentinel``.
-Why this method
-    A linear trend plus AR(1) in x makes random splits look better than
-    a forward split, because the test rows are interpolated rather than
-    extrapolated. The sentinel makes target leakage a named column.
-Alternative
-    A seasonal DGP, or a structural break at a known date.
-What can go wrong
-    If the trend is tiny and the sentinel is dropped, random and forward
-    scores can agree. If the sentinel is left in, even TimeSeriesSplit
-    leaks, because the column equals the current label.
-Independent check
-    ``tests/test_splits.py``: TimeSeriesSplit trains only on earlier times.
-    The temporal-leakage experiment drops the sentinel on the correct path.
-Can conclude
-    The sentinel is not available at prediction time by construction.
-Cannot conclude
-    That TimeSeriesSplit is the right scheme for every horizon or for
-    randomly sampled cross sections that happen to have a date column.
-"""
+A shuffled split estimates interpolation risk, not forward risk. A column that is only
+known after the outcome is realised is not a legitimate feature at prediction time.
+
+``tests/test_splits.py``: TimeSeriesSplit trains only on earlier times."""
 
 from __future__ import annotations
 

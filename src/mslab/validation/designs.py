@@ -1,32 +1,10 @@
 """Validation designs. Each public splitter names the estimand it targets.
 
-Problem
-    Cross-validation is often treated as a single ritual. Different splitters
-    estimate different risks. Using the wrong splitter answers the wrong
-    question with a confident number.
-Assumptions
-    Unless a DGP says otherwise, rows are the sampling units. Grouped and
-    temporal designs replace that unit with entities or time.
-Why this method
-    Thin wrappers around sklearn splitters keep the estimand in the
-    docstring, next to the call that people copy.
-Alternative
-    Block bootstraps, purged/embargoed time splits, or conformal splits.
-    Those are not implemented here.
-What can go wrong
-    Shuffling a time series, ignoring groups, or reporting the inner search
-    score as generalisation. Nested CV is the design that estimates the
-    risk of the *selection procedure*, not of a model whose hyperparameters
-    were treated as known.
-Independent check
-    ``tests/test_splits.py`` and ``tests/test_nested_cv.py``: disjoint
-    indices, group isolation, temporal order, inner/outer separation.
-Can conclude
-    A named splitter, used as documented, targets the estimand in its
-    docstring under the DGP's sampling model.
-Cannot conclude
-    That the numeric CV average equals the risk of a deployed system.
-"""
+Cross-validation is often treated as a single ritual. Different splitters estimate
+different risks.
+
+``tests/test_splits.py`` and ``tests/test_nested_cv.py``: disjoint indices, group
+isolation, temporal order, inner/outer separation."""
 
 from __future__ import annotations
 
