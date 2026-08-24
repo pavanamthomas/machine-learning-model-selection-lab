@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from sklearn.metrics import roc_auc_score
+
 from mslab.dgp.base import FUTURE_SENTINEL
 from mslab.dgp.grouped_entities import grouped_entities_dgp
 from mslab.dgp.temporal import temporal_dgp
@@ -51,6 +53,19 @@ def test_future_sentinel_is_present_in_raw_dgp_and_dropped_on_correct_path() -> 
     assert result.diagnostics["sentinel_in_naive"] == 1.0
     assert result.diagnostics["sentinel_in_correct"] == 0.0
     assert result.naive_score > result.correct_score
+
+
+def test_post_outcome_column_is_target_leakage_not_a_contemporaneous_feature() -> None:
+    bundle = temporal_dgp(n=160, seed=2026)
+    y = np.asarray(bundle.y, dtype=float)
+    sentinel = np.asarray(bundle.X[FUTURE_SENTINEL], dtype=float)
+    residual = sentinel - y
+    assert np.corrcoef(y, sentinel)[0, 1] > 0.95
+    assert float(np.max(np.abs(residual))) < 0.25
+    auc_sentinel = float(roc_auc_score(y.astype(int), sentinel))
+    auc_x = float(roc_auc_score(y.astype(int), np.asarray(bundle.X["x"], dtype=float)))
+    assert auc_sentinel > auc_x
+    assert auc_sentinel > 0.9
 
 
 def test_group_kfold_never_shares_an_entity() -> None:
